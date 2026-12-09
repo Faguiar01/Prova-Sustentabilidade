@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisão e Avaliação: Sustentabilidade nos Processos Industriais - SENAI</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        /* PALETA: Azul, Branco e Laranja */
+        :root {
+            --blue-primary: #1e3c72;
+            --blue-secondary: #2a4a7a;
+            --orange-primary: #f39c12;
+            --orange-secondary: #e67e22;
+            --white: #ffffff;
+            --gray-light: #f8f9fa;
+            --gray-border: #e9ecef;
+            --text-dark: #2c3e50;
+            --success: #27ae60;
+            --danger: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; 
+            background: var(--gray-light); 
+            color: var(--text-dark); 
+            margin: 0; 
+            padding: 20px; 
+        }
+        
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            background: var(--white); 
+            padding: 35px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 20px rgba(30,60,114,0.15);
+            border-top: 5px solid var(--orange-primary);
+        }
+        
+        h1 { color: var(--blue-primary); font-size: 26px; margin-bottom: 8px; }
+        h2 { color: var(--blue-primary); font-size: 20px; margin: 20px 0 10px; }
+        h3 { color: var(--blue-primary); font-size: 17px; margin-bottom: 8px; }
+        
+        .hidden { display: none !important; }
+
+        /* Estilos da Tela de Estudo/Revisão */
+        .study-intro {
+            background: #eef3fa;
+            border-left: 5px solid var(--blue-primary);
+            padding: 18px 20px;
+            border-radius: 8px;
+            margin: 20px 0 25px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .study-topic {
+            background: var(--white);
+            border: 1px solid var(--gray-border);
+            border-left: 4px solid var(--orange-primary);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .study-topic p {
+            font-size: 14.8px;
+            line-height: 1.65;
+            margin-bottom: 10px;
+            color: #34495e;
+        }
+
+        .study-topic p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-tip {
+            background: #fff9e6;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-top: 10px;
+            border: 1px dashed var(--orange-primary);
+        }
+
+        .rules-box {
+            background: #fff5f5;
+            border-left: 4px solid var(--danger);
+            padding: 15px 18px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        /* Formulário Inicial */
+        .form-group { margin-bottom: 18px; }
+        label { 
+            display: block; 
+            margin-bottom: 6px; 
+            font-weight: 600; 
+            color: var(--blue-primary);
+            font-size: 14px;
+        }
+        input[type="text"], input[type="email"] { 
+            width: 100%; 
+            padding: 12px 15px; 
+            border: 2px solid var(--gray-border);
+            border-radius: 8px; 
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        input:focus {
+            border-color: var(--orange-primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(243,156,18,0.1);
+        }
+        
+        /* Botões */
+        .btn { 
+            border: none; 
+            padding: 14px 25px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 15px; 
+            font-weight: 600;
+            width: 100%; 
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn-primary { background: var(--blue-primary); color: white; }
+        .btn-primary:hover { background: #0f2a4a; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(30,60,114,0.3); }
+        
+        .btn-orange { background: var(--orange-primary); color: white; }
+        .btn-orange:hover { background: var(--orange-secondary); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(243,156,18,0.3); }
+
+        .btn-secondary { background: #6c757d; color: white; }
+        .btn-secondary:hover { background: #5a6268; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        /* Questões */
+        .question-box { 
+            border-left: 5px solid var(--orange-primary); 
+            padding: 25px; 
+            margin-bottom: 20px; 
+            background: var(--white);
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .capacity-badge {
+            background: var(--blue-primary);
+            color: white;
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .difficulty-badge {
+            background: var(--gray-border);
+            color: var(--text-dark);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .context-box {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--orange-primary);
+            line-height: 1.6;
+        }
+        
+        .context-box strong, .command-box strong {
+            color: var(--blue-primary);
+        }
+        
+        .command-box {
+            background: var(--gray-light);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        
+        .question-box p { 
+            color: var(--text-dark); 
+            margin-bottom: 10px; 
+            line-height: 1.5;
+            font-size: 14px;
+        }
+        
+        .options-list { list-style: none; margin-top: 15px; }
+        .options-list li { 
+            margin-bottom: 10px; 
+            padding: 14px 15px; 
+            border: 2px solid var(--gray-border);
+            border-radius: 8px; 
+            transition: all 0.2s; 
+            cursor: pointer;
+            background: white;
+            display: flex;
+            align-items: flex-start;
+            line-height: 1.4;
+        }
+        .options-list li:hover { 
+            border-color: var(--orange-primary);
+            background: #fff9e6;
+        }
+        .options-list li.selected {
+            border-color: var(--orange-primary);
+            background: #fff9e6;
+            font-weight: 500;
+        }
+        .options-list input { 
+            width: 18px; 
+            height: 18px;
+            margin-right: 12px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            accent-color: var(--orange-primary);
+        }
+
+        /* Status Bar */
+        #status-bar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            position: sticky; 
+            top: 0; 
+            background: white; 
+            padding: 15px; 
+            border-bottom: 3px solid var(--orange-primary); 
+            z-index: 100; 
+            margin-bottom: 15px;
+            border-radius: 8px 8px 0 0;
+            font-weight: 500;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        /* Modal de Aviso */
+        #warning-modal { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(30,60,114,0.96); 
+            color: white; 
+            display: none; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 1000; 
+            text-align: center;
+            padding: 20px;
+        }
+        #warning-modal h1 { color: white; font-size: 32px; margin-bottom: 20px; }
+        #warning-modal p { font-size: 18px; margin-bottom: 15px; max-width: 600px; }
+        
+        /* Barra de Progresso */
+        .progress-container { 
+            width: 100%; 
+            background-color: var(--gray-border); 
+            border-radius: 10px; 
+            margin: 10px 0 25px; 
+            overflow: hidden;
+        }
+        .progress-bar { 
+            height: 10px; 
+            background: linear-gradient(90deg, var(--blue-primary), var(--orange-primary)); 
+            width: 10%; 
+            transition: width 0.3s;
+        }
+        
+        /* Tela de Resumo */
+        .summary-card { 
+            background: linear-gradient(135deg, var(--blue-primary), #0f2a4a); 
+            color: white; 
+            padding: 25px; 
+            border-radius: 12px; 
+            margin-bottom: 25px; 
+        }
+        .summary-card h3 { color: white; margin: 0 0 10px 0; font-size: 24px; }
+        .summary-card p { color: rgba(255,255,255,0.9); font-size: 16px; }
+        
+        .stats-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 15px; 
+            margin: 20px 0; 
+        }
+        @media (max-width: 600px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+        .stat-item { 
+            text-align: center; 
+            padding: 20px; 
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(30,60,114,0.1);
+            border: 1px solid var(--gray-border);
+        }
+        .stat-value { 
+            font-size: 32px; 
+            font-weight: 800; 
+            color: var(--blue-primary);
+            line-height: 1.2;
+        }
+        .stat-label { 
+            font-size: 13px; 
+            color: var(--text-dark);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 5px;
+        }
+        
+        .answer-review { 
+            margin: 15px 0; 
+            padding: 20px; 
+            border-radius: 8px; 
+            background: white;
+            border: 1px solid var(--gray-border);
+        }
+        .correct-answer { border-left: 5px solid var(--success); }
+        .wrong-answer { border-left: 5px solid var(--danger); }
+        
+        .answer-review p { margin-bottom: 8px; line-height: 1.5; }
+        .answer-review strong { color: var(--blue-primary); }
+        
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .logo-box {
+            width: 55px;
+            height: 55px;
+            background: var(--blue-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 800;
+            border-radius: 10px;
+            margin: 0 4px;
+        }
+        .logo-box.orange {
+            background: var(--orange-primary);
+        }
+    </style>
+</head>
+<body>
+
+<div id="warning-modal">
+    <h1>⚠️ ATENÇÃO!</h1>
+    <p>Não é permitido minimizar a página ou trocar de aba durante a avaliação.</p>
+    <p style="font-size: 20px; font-weight: bold; color: var(--orange-primary);">
+        Penalidade de -0,5 ponto aplicada e registrada no relatório final.
+    </p>
+    <p id="infraction-count-modal" style="font-size: 16px; color: #fff;"></p>
+    <button class="btn btn-orange" style="width: 250px; margin-top: 20px;" onclick="closeWarning()">VOLTAR À PROVA</button>
+</div>
+
+<div class="container">
+    <!-- TELA 1: Material de Leitura e Revisão -->
+    <div id="study-screen">
+        <div class="logo">
+            <div class="logo-box">S</div>
+            <div class="logo-box orange">E</div>
+            <div class="logo-box">N</div>
+            <div class="logo-box orange">A</div>
+            <div class="logo-box">I</div>
+        </div>
+        <h1 style="text-align: center;">Guia de Revisão para a Avaliação</h1>
+        <p style="text-align: center; color: var(--blue-secondary); font-weight: 600; margin-bottom: 10px;">
+            SUSTENTABILIDADE NOS PROCESSOS INDUSTRIAIS
+        </p>
+
+        <div class="study-intro">
+            <strong>📖 Antes de começar:</strong> Leia com calma este resumo dos principais conceitos estudados na unidade curricular. Ele foi preparado para ajudar você a conectar a teoria com a prática do ambiente industrial. Quando se sentir pronto(a), clique no botão ao final da página para prosseguir para a avaliação.
+        </div>
+
+        <div class="study-topic">
+            <h3>1. Objetivos de Desenvolvimento Sustentável (ODS)</h3>
+            <p>Os <strong>Objetivos de Desenvolvimento Sustentável (ODS)</strong> formam uma agenda global estabelecida pela <strong>Organização das Nações Unidas (ONU)</strong>, composta por 17 objetivos que buscam equilibrar crescimento econômico, inclusão social e proteção ambiental até 2030.</p>
+            <p>Embora sejam metas pensadas em escala global, os ODS só funcionam quando saem do papel e chegam ao nível <strong>regional e local</strong>. No ambiente industrial, isso significa que as decisões tomadas dentro de uma fábrica — como evitar desperdícios, adotar práticas de produção e consumo responsáveis e cuidar do impacto na comunidade ao redor — contribuem diretamente para essas metas internacionais.</p>
+        </div>
+
+        <div class="study-topic">
+            <h3>2. Prevenção da Poluição nos Processos Industriais</h3>
+            <p>Historicamente, muitas indústrias focavam apenas no tratamento de fim de tubo (tratar o resíduo ou efluente apenas depois que ele já foi gerado). Hoje, a abordagem mais eficiente e sustentável é a <strong>prevenção da poluição na fonte</strong>.</p>
+            <p>Prevenir na fonte significa agir <em>antes</em> que o poluente surja ou se espalhe. Isso envolve revisar procedimentos operacionais, capacitar equipes, realizar manutenção preventiva, conter possíveis vazamentos e otimizar o uso de insumos. Quanto menos poluente é gerado durante o processo, menores são os impactos ambientais e os custos posteriores com tratamento e descarte.</p>
+        </div>
+
+        <div class="study-topic">
+            <h3>3. Ciclo de Vida do Produto</h3>
+            <p>Para entender o real impacto ambiental de qualquer bem industrializado, não basta olhar apenas para o momento em que ele sai da linha de montagem. A indústria utiliza o conceito de <strong>Ciclo de Vida do Produto</strong>, que mapeia toda a trajetória de um item em cinco grandes fases:</p>
+            <p><strong>Extração de recursos</strong> (obtenção de matérias-primas) → <strong>Fabricação</strong> (transformação industrial) → <strong>Distribuição</strong> (transporte e armazenamento) → <strong>Uso</strong> (operação e consumo pelo cliente final) → <strong>Descarte</strong> (fim de vida).</p>
+            <div class="highlight-tip">
+                <strong>💡 Ponto de atenção:</strong> Cada fase gera impactos específicos. Em muitos produtos, a maior pegada ambiental pode acontecer não na fábrica, mas durante a fase de uso (como gasto contínuo de água ou energia) ou no descarte inadequado.
+            </div>
+        </div>
+
+        <div class="study-topic">
+            <h3>4. Logística Reversa</h3>
+            <p>Enquanto a logística tradicional leva o produto da fábrica até o consumidor, a <strong>logística reversa</strong> organiza o caminho inverso: o retorno de produtos, peças ou embalagens pós-venda ou pós-consumo para o setor produtivo.</p>
+            <p>Para que esse fluxo de retorno funcione e cumpra seu papel ambiental, ele não pode ser improvisado. A logística reversa depende de pilares organizados: <strong>coleta</strong> estruturada, <strong>triagem</strong> (separação por tipo e condição do material), <strong>rastreabilidade</strong> (registros e controle de lotes/origem) e <strong>encaminhamento adequado</strong> — seja para reutilização, reciclagem, reprocessamento ou destinação final ambientalmente correta.</p>
+        </div>
+
+        <div class="study-topic">
+            <h3>5. Programas de Sustentabilidade na Indústria</h3>
+            <p>Boas intenções não bastam para tornar uma empresa sustentável; é preciso gestão. Os <strong>programas de sustentabilidade</strong> são iniciativas estruturadas dentro das organizações para reduzir impactos, economizar recursos (como água, energia e matéria-prima) e melhorar o desempenho socioambiental.</p>
+            <p>Para que um programa gere resultados reais, ele precisa ser acompanhado de forma sistemática: definindo <strong>metas claras e mensuráveis</strong>, utilizando <strong>indicadores numéricos</strong> e realizando <strong>medições periódicas</strong> ao longo do tempo. É essa comparação constante de dados que permite saber se as ações estão funcionando ou se precisam de ajustes.</p>
+        </div>
+
+        <div class="study-topic">
+            <h3>6. Economia Circular</h3>
+            <p>O modelo industrial tradicional é chamado de <em>economia linear</em>: extrair matéria-prima, produzir, usar e jogar fora. A <strong>economia circular</strong> propõe romper essa lógica, inspirando-se na natureza, onde nada se perde e tudo se transforma.</p>
+            <p>Na prática industrial, aplicar a economia circular significa <strong>manter materiais, peças e produtos em uso pelo maior tempo possível</strong>, preservando seu valor no ciclo produtivo. Antes de pensar em descartar ou até mesmo reciclar um item inteiro, a economia circular prioriza estratégias como manutenção, <strong>reparo</strong>, recondicionamento, substituição apenas de partes desgastadas e reuso, reduzindo drasticamente a geração de resíduos.</p>
+        </div>
+
+        <div class="rules-box">
+            <strong>⚠️ Lembrete antes de avançar:</strong> Ao iniciar a prova na próxima etapa, as 10 questões aparecerão uma por vez. Mantenha-se na janela da avaliação — trocar de aba ou minimizar a tela resultará em desconto de 0,5 ponto por ocorrência.
+        </div>
+
+        <button class="btn btn-orange" onclick="goToSetup()">PROSSEGUIR PARA A PROVA ➡️</button>
+    </div>
+
+    <!-- TELA 2: Identificação do Aluno -->
+    <div id="setup-screen" class="hidden">
+        <div class="logo">
+            <div class="logo-box">S</div>
+            <div class="logo-box orange">E</div>
+            <div class="logo-box">N</div>
+            <div class="logo-box orange">A</div>
+            <div class="logo-box">I</div>
+        </div>
+        <h1 style="text-align: center;">Identificação do Estudante</h1>
+        <p style="text-align: center; color: var(--text-dark); font-size: 14px; margin-bottom: 25px;">
+            Aprendizagem Industrial de Assistente em Processos Administrativos e Industriais<br>
+            Docente: Fabio Aguiar | Turma: AIAA 25/1 M1 | Data: 09/12/2026
+        </p>
+        
+        <div class="form-group">
+            <label>NOME COMPLETO *</label>
+            <input type="text" id="student-name" placeholder="Digite seu nome completo" required>
+        </div>
+        <div class="form-group">
+            <label>TURMA *</label>
+            <input type="text" id="student-class" value="AIAA 25/1 M1" required>
+        </div>
+        <div class="form-group">
+            <label>E-MAIL *</label>
+            <input type="email" id="student-email" placeholder="seu.email@edu.senai.br" required>
+        </div>
+        
+        <div class="nav-buttons">
+            <button class="btn btn-secondary" onclick="backToStudy()">⬅️ VOLTAR À REVISÃO</button>
+            <button class="btn btn-primary" onclick="startExam()">INICIAR AVALIAÇÃO</button>
+        </div>
+    </div>
+
+    <!-- TELA 3: Prova (Uma questão por vez) -->
+    <div id="exam-screen" class="hidden">
+        <div id="status-bar">
+            <span>👤 <span id="display-name"></span></span>
+            <span>⏱️ <strong id="total-timer">00:00</strong></span>
+            <span>⚠️ Infrações: <strong id="live-infractions" style="color: var(--danger);">0</strong></span>
+            <span>📊 Questão <strong id="progress-text">1/10</strong></span>
+        </div>
+        
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        
+        <div id="question-container"></div>
+
+        <div class="nav-buttons">
+            <button id="btn-prev" class="btn btn-secondary" onclick="prevQuestion()">⬅️ ANTERIOR</button>
+            <button id="btn-next" class="btn btn-primary" onclick="nextQuestion()">PRÓXIMA ➡️</button>
+            <button id="btn-finish" class="btn btn-orange hidden" onclick="finishExam()">✅ FINALIZAR PROVA</button>
+        </div>
+    </div>
+
+    <!-- TELA 4: Resumo e PDF -->
+    <div id="summary-screen" class="hidden">
+        <div class="logo">
+            <div class="logo-box">S</div>
+            <div class="logo-box orange">E</div>
+            <div class="logo-box">N</div>
+            <div class="logo-box orange">A</div>
+            <div class="logo-box">I</div>
+        </div>
+        
+        <div class="summary-card">
+            <h3>Olá, <span id="summary-name"></span>!</h3>
+            <p>Sua avaliação de Sustentabilidade nos Processos Industriais foi finalizada. Confira seu desempenho abaixo:</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value" id="summary-score">0</div>
+                <div class="stat-label">Acertos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="summary-errors">0</div>
+                <div class="stat-label">Erros</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="summary-time">00:00</div>
+                <div class="stat-label">Tempo Total</div>
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value" id="summary-grade">0.0</div>
+                <div class="stat-label">Nota Final</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="summary-infractions" style="color: var(--danger);">0</div>
+                <div class="stat-label">Infrações (-0.5)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="summary-percentage">0%</div>
+                <div class="stat-label">Aproveitamento</div>
+            </div>
+        </div>
+        
+        <button class="btn btn-orange" style="margin: 20px 0;" onclick="generatePDFReport()">
+            📄 GERAR RELATÓRIO EM PDF
+        </button>
+
+        <h2 style="margin-top: 25px;">📋 Revisão das Respostas</h2>
+        <div id="answers-review"></div>
+        
+        <button class="btn btn-primary" style="margin-top: 25px;" onclick="generatePDFReport()">
+            📄 BAIXAR RELATÓRIO EM PDF
+        </button>
+    </div>
+</div>
+
+<script>
+    const { jsPDF } = window.jspdf;
+    
+    let startTime, totalInterval;
+    let currentQuestionIndex = 0;
+    let userAnswers = new Array(10).fill(null);
+    let infractions = 0;
+    let visibilityListener = null;
+
+    const examMetadata = {
+        course: "Aprendizagem Industrial de Assistente em Processos Administrativos e Industriais",
+        uc: "Sustentabilidade nos Processos Industriais",
+        teacher: "Fabio Aguiar",
+        date: "09/12/2026"
+    };
+
+    const questionsData = [
+        {
+            code: "C1",
+            difficulty: "Médio",
+            capacity: "C1 - Reconhecer os Objetivos de Desenvolvimento Sustentável (ODS - ONU) e de temas contemporâneos que afetam a vida humana em escala local, regional e global.",
+            context: "Em uma indústria de alimentos na área de gestão ambiental, o responsável pelo setor percebeu que a comunidade próxima sofre com aumento de resíduos orgânicos após eventos promocionais da fábrica. A direção solicitou uma análise de como as ações internas podem contribuir para um ODS relacionado a consumo e produção responsáveis e a redução de impactos no território.",
+            command: "De que forma o problema descrito pode se relacionar a um ODS da ONU no nível local?",
+            options: [
+                "Ao direcionar ações somente para aumento de vendas, pois crescimento econômico dispensa metas ambientais e sociais.",
+                "Ao focar apenas na melhoria salarial dos empregados, sem vínculo com objetivos de sustentabilidade globais da ONU.",
+                "Ao conectar a redução de resíduos e o consumo responsável às metas do ODS ligado à produção e consumo sustentáveis.",
+                "Ao tratar o tema apenas como questão estética, sem impacto sobre padrões de consumo e geração de resíduos."
+            ],
+            correct: 2 // C
+        },
+        {
+            code: "C2",
+            difficulty: "Fácil",
+            capacity: "C2 - Reconhecer alternativas de prevenção da poluição decorrentes dos processos industriais.",
+            context: "Em uma indústria de metalurgia na área de processos industriais, o setor observou que há derramamentos frequentes de fluido de corte durante ajustes de máquinas. A equipe pretende reduzir a geração de efluentes e perdas de material antes de qualquer tratamento posterior.",
+            command: "Qual medida de prevenção da poluição atende ao cenário descrito no contexto?",
+            options: [
+                "Aplicar treinamento para reduzir derramamentos e instalar contenção para evitar que o fluido alcance o sistema de drenagem.",
+                "Aumentar a frequência de descarte do fluido para manter a máquina em funcionamento, reduzindo a necessidade de ajustes.",
+                "Substituir o plano de manutenção por inspeções somente após ocorrência de vazamentos, para agir depois do impacto.",
+                "Enviar todo o fluido derramado diretamente para o reator de tratamento, sem alterar procedimentos operacionais."
+            ],
+            correct: 0 // A
+        },
+        {
+            code: "C3",
+            difficulty: "Fácil",
+            capacity: "C3 - Reconhecer as fases do ciclo de vida de um produto nos processos industriais.",
+            context: "Em uma indústria de vestuário na área de planejamento de produção, a equipe registrou que um novo modelo de camiseta será avaliado quanto aos impactos ambientais. O responsável precisa organizar as etapas do ciclo de vida do produto para apoiar decisões internas.",
+            command: "Quais etapas devem ser consideradas no ciclo de vida de um produto, conforme a abordagem usada na indústria?",
+            options: [
+                "Apenas fabricação, distribuição e descarte, pois as etapas anteriores não influenciam o impacto.",
+                "Extração de recursos, fabricação, distribuição, uso e descarte.",
+                "Uso e descarte, pois extração e fabricação não fazem parte do ciclo de vida.",
+                "Fabricação, manutenção e transporte interno, sem considerar distribuição e fim de vida."
+            ],
+            correct: 1 // B
+        },
+        {
+            code: "C4",
+            difficulty: "Médio",
+            capacity: "C4 - Reconhecer os fundamentos da logística reversa aplicados ao ciclo de vida do produto.",
+            context: "Em uma indústria de bebidas na área de suprimentos, parte das embalagens retornáveis chega ao depósito com etiquetas danificadas e sem registro do lote. O supervisor quer garantir que o retorno ocorra com rastreabilidade para possibilitar triagem e reaproveitamento conforme o ciclo de vida das embalagens.",
+            command: "Como a logística reversa contribui para o ciclo de vida do produto no cenário descrito?",
+            options: [
+                "Desconsiderando registros de lote, pois a triagem pode ser feita apenas por inspeção visual no fim do processo.",
+                "Organizando o fluxo de retorno com triagem e rastreabilidade para reinserir embalagens no processo adequado.",
+                "Focando somente no descarte final, pois o retorno não altera o impacto ambiental das embalagens.",
+                "Tratando o retorno como entrega direta ao consumidor, sem etapas internas de triagem e reprocessamento."
+            ],
+            correct: 1 // B
+        },
+        {
+            code: "C5",
+            difficulty: "Fácil",
+            capacity: "C5 - Reconhecer os programas de sustentabilidade aplicados aos processos industriais.",
+            context: "Em uma indústria de químicos na área de segurança e meio ambiente, foi proposto um programa para reduzir o consumo de água nas linhas de produção. A coordenação pediu que a equipe defina metas mensuráveis e acompanhe resultados ao longo dos meses para verificar a evolução do programa.",
+            command: "De que forma deve ser estruturado o acompanhamento do programa de sustentabilidade para atender ao pedido no contexto?",
+            options: [
+                "Registrando apenas relatos qualitativos, sem indicadores numéricos, para evitar retrabalho na coleta de dados.",
+                "Definindo indicadores de consumo, metas e periodicidade de medição para comparar resultados ao longo do tempo.",
+                "Acompanhando o programa somente no início, pois o resultado final dispensa medições intermediárias.",
+                "Substituindo as metas por ações aleatórias, já que a sustentabilidade não depende de acompanhamento."
+            ],
+            correct: 1 // B
+        },
+        {
+            code: "C6",
+            difficulty: "Médio",
+            capacity: "C6 - Reconhecer os princípios da economia circular nos processos industriais.",
+            context: "Em uma indústria de autopeças na área de manutenção, o time identificou que um conjunto de tampas metálicas é substituído em ciclos curtos por desgaste superficial, mesmo mantendo o corpo principal em condição de uso. A empresa busca aplicar princípios de economia circular para reduzir a geração de resíduos sem comprometer a função do componente.",
+            command: "Qual análise do caso melhor relaciona o princípio de economia circular à decisão operacional descrita?",
+            options: [
+                "Manter a operação sem mudanças, pois economia circular se aplica apenas a materiais não metálicos.",
+                "Aumentar a substituição completa do conjunto para padronizar a produção, diminuindo a necessidade de avaliação técnica.",
+                "Descartar o componente sempre que houver desgaste superficial, pois reciclar depois elimina a necessidade de reuso.",
+                "Reduzir a troca integral do componente ao avaliar reparo ou substituição apenas da parte desgastada, mantendo valor no ciclo."
+            ],
+            correct: 3 // D
+        },
+        {
+            code: "C1",
+            difficulty: "Fácil",
+            capacity: "C1 - Reconhecer os Objetivos de Desenvolvimento Sustentável (ODS - ONU) e de temas contemporâneos que afetam a vida humana em escala local, regional e global.",
+            context: "Em uma indústria de serviços logísticos na área de planejamento, a equipe revisa cartazes internos para orientar colaboradores sobre sustentabilidade. O gerente quer que todos reconheçam corretamente a origem dos Objetivos de Desenvolvimento Sustentável e a abrangência do tema.",
+            command: "De que forma os Objetivos de Desenvolvimento Sustentável se relacionam à ONU, conforme o contexto?",
+            options: [
+                "São recomendações privadas de empresas, aplicáveis somente a setores industriais específicos.",
+                "São leis municipais criadas apenas para uma cidade específica, sem relação com metas globais.",
+                "São objetivos definidos pela ONU para orientar ações em escala local, regional e global.",
+                "São metas voltadas exclusivamente ao aumento de lucro, sem tratar impactos sociais e ambientais."
+            ],
+            correct: 2 // C
+        },
+        {
+            code: "C2",
+            difficulty: "Fácil",
+            capacity: "C2 - Reconhecer alternativas de prevenção da poluição decorrentes dos processos industriais.",
+            context: "Em uma indústria de alimentos na área de utilidades, o sistema de limpeza utiliza grande volume de água e gera efluente com alta carga orgânica. A equipe deseja reduzir a poluição na etapa de limpeza, antes do tratamento, para diminuir impactos e custos associados.",
+            command: "Para que serve a prevenção da poluição na fonte no cenário descrito?",
+            options: [
+                "Para reduzir a geração do poluente durante o processo, evitando que o efluente chegue em maior carga ao tratamento.",
+                "Para aumentar a quantidade de efluente, pois o tratamento posterior sempre neutraliza totalmente os impactos.",
+                "Para transferir a poluição para outra etapa sem mudanças operacionais, mantendo o mesmo impacto total.",
+                "Para postergar decisões, já que a prevenção depende apenas de medidas corretivas após a descarga."
+            ],
+            correct: 0 // A
+        },
+        {
+            code: "C3",
+            difficulty: "Médio",
+            capacity: "C3 - Reconhecer as fases do ciclo de vida de um produto nos processos industriais.",
+            context: "Em uma indústria de eletrodomésticos na área de engenharia de processos, foi identificado aumento de consumo de energia durante a fase de uso do produto. O time precisa localizar em qual etapa do ciclo de vida essa variável está mais diretamente relacionada para priorizar ações de melhoria.",
+            command: "Em qual fase do ciclo de vida do produto o aumento de consumo de energia durante a utilização se enquadra?",
+            options: [
+                "Na fase de uso do produto, pois o consumo de energia ocorre durante a operação pelo usuário.",
+                "Na fase de extração de recursos, pois a energia consumida é determinada apenas na mineração das matérias-primas.",
+                "Na fase de descarte, pois o consumo de energia é gerado somente após o fim do uso do equipamento.",
+                "Na fase de fabricação, pois a energia do uso é definida exclusivamente no processo produtivo."
+            ],
+            correct: 0 // A
+        },
+        {
+            code: "C4",
+            difficulty: "Fácil",
+            capacity: "C4 - Reconhecer os fundamentos da logística reversa aplicados ao ciclo de vida do produto.",
+            context: "Em uma indústria de cosméticos na área de qualidade, o processo de devolução de embalagens usadas está sendo revisado. A equipe precisa lembrar quais fundamentos devem existir para que o retorno seja organizado e gere destinação apropriada ao material.",
+            command: "Quais fundamentos devem existir na logística reversa para organizar o retorno das embalagens, conforme o contexto?",
+            options: [
+                "Armazenamento indefinido no depósito, pois a destinação final pode ser feita somente após meses.",
+                "Coleta sem triagem, encaminhando diretamente ao descarte, sem necessidade de rastrear lotes.",
+                "Apenas transporte ao fornecedor, sem etapas de separação e sem registro do material retornado.",
+                "Coleta, triagem, rastreabilidade e encaminhamento para reaproveitamento, reciclagem ou destinação final."
+            ],
+            correct: 3 // D
+        }
+    ];
+
+    function goToSetup() {
+        document.getElementById('study-screen').classList.add('hidden');
+        document.getElementById('setup-screen').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToStudy() {
+        document.getElementById('setup-screen').classList.add('hidden');
+        document.getElementById('study-screen').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startExam() {
+        const name = document.getElementById('student-name').value.trim();
+        const turma = document.getElementById('student-class').value.trim();
+        const email = document.getElementById('student-email').value.trim();
+        
+        if (!name || !turma || !email) {
+            alert("Por favor, preencha todos os campos obrigatórios.");
+            return;
+        }
+        if (!email.includes('@') || !email.includes('.')) {
+            alert("Por favor, insira um e-mail válido.");
+            return;
+        }
+
+        document.getElementById('display-name').innerText = name;
+        document.getElementById('setup-screen').classList.add('hidden');
+        document.getElementById('exam-screen').classList.remove('hidden');
+
+        startTime = new Date();
+        startTimers();
+        renderCurrentQuestion();
+
+        // Monitoramento de saída de aba / minimização
+        visibilityListener = function() {
+            if (document.hidden) {
+                infractions++;
+                document.getElementById('live-infractions').innerText = infractions;
+                document.getElementById('infraction-count-modal').innerText = `Total de infrações registradas: ${infractions}`;
+                document.getElementById('warning-modal').style.display = 'flex';
+            }
+        };
+        document.addEventListener("visibilitychange", visibilityListener);
+    }
+
+    function closeWarning() {
+        document.getElementById('warning-modal').style.display = 'none';
+    }
+
+    function startTimers() {
+        totalInterval = setInterval(() => {
+            const now = new Date();
+            const diff = Math.floor((now - startTime) / 1000);
+            const m = Math.floor(diff / 60).toString().padStart(2, '0');
+            const s = (diff % 60).toString().padStart(2, '0');
+            document.getElementById('total-timer').innerText = `${m}:${s}`;
+        }, 1000);
+    }
+
+    function renderCurrentQuestion() {
+        const container = document.getElementById('question-container');
+        const q = questionsData[currentQuestionIndex];
+        const savedAnswer = userAnswers[currentQuestionIndex];
+
+        let optionsHtml = '';
+        q.options.forEach((opt, i) => {
+            const letter = String.fromCharCode(97 + i);
+            const isSelected = savedAnswer === i;
+            optionsHtml += `
+                <li class="${isSelected ? 'selected' : ''}" onclick="selectOption(${i})">
+                    <input type="radio" name="current_q" value="${i}" ${isSelected ? 'checked' : ''}>
+                    <strong style="margin-right: 8px; color: var(--orange-primary);">${letter})</strong>
+                    <span>${opt}</span>
+                </li>
+            `;
+        });
+
+        container.innerHTML = `
+            <div class="question-box">
+                <div class="question-header">
+                    <span class="capacity-badge">ITEM ${currentQuestionIndex + 1} DE ${questionsData.length} (${q.code})</span>
+                    <span class="difficulty-badge">Nível: ${q.difficulty}</span>
+                </div>
+                <p><strong>CAPACIDADE:</strong> ${q.capacity}</p>
+                <div class="context-box">
+                    <strong>CONTEXTO:</strong> ${q.context}
+                </div>
+                <div class="command-box">
+                    <strong>COMANDO:</strong> ${q.command}
+                </div>
+                <ul class="options-list">
+                    ${optionsHtml}
+                </ul>
+            </div>
+        `;
+
+        const percent = ((currentQuestionIndex + 1) / questionsData.length) * 100;
+        document.getElementById('progress-bar').style.width = percent + '%';
+        document.getElementById('progress-text').innerText = `${currentQuestionIndex + 1}/${questionsData.length}`;
+
+        document.getElementById('btn-prev').disabled = currentQuestionIndex === 0;
+
+        if (currentQuestionIndex === questionsData.length - 1) {
+            document.getElementById('btn-next').classList.add('hidden');
+            document.getElementById('btn-finish').classList.remove('hidden');
+        } else {
+            document.getElementById('btn-next').classList.remove('hidden');
+            document.getElementById('btn-finish').classList.add('hidden');
+        }
+    }
+
+    function selectOption(optionIndex) {
+        userAnswers[currentQuestionIndex] = optionIndex;
+        renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function nextQuestion() {
+        if (userAnswers[currentQuestionIndex] === null) {
+            if (!confirm("Você ainda não selecionou uma alternativa para esta questão. Deseja avançar mesmo assim?")) {
+                return;
+            }
+        }
+        if (currentQuestionIndex < questionsData.length - 1) {
+            currentQuestionIndex++;
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function finishExam() {
+        const unanswered = userAnswers.filter(a => a === null).length;
+        if (unanswered > 0) {
+            if (!confirm(`Você deixou ${unanswered} questão(ões) sem resposta. Deseja finalizar a avaliação mesmo assim?`)) {
+                return;
+            }
+        }
+
+        clearInterval(totalInterval);
+        if (visibilityListener) {
+            document.removeEventListener("visibilitychange", visibilityListener);
+            visibilityListener = null;
+        }
+
+        document.getElementById('exam-screen').classList.add('hidden');
+        document.getElementById('summary-screen').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showSummary();
+    }
+
+    function calculateResults() {
+        let acertos = 0;
+        questionsData.forEach((q, i) => {
+            if (userAnswers[i] === q.correct) acertos++;
+        });
+        const erros = questionsData.length - acertos;
+        const notaFinal = Math.max(0, acertos - (infractions * 0.5)).toFixed(1);
+        const percentual = ((acertos / questionsData.length) * 100).toFixed(0);
+        return { acertos, erros, notaFinal, percentual };
+    }
+
+    function showSummary() {
+        const name = document.getElementById('student-name').value;
+        const totalTime = document.getElementById('total-timer').innerText;
+        const { acertos, erros, notaFinal, percentual } = calculateResults();
+
+        document.getElementById('summary-name').innerText = name;
+        document.getElementById('summary-score').innerText = acertos;
+        document.getElementById('summary-errors').innerText = erros;
+        document.getElementById('summary-time').innerText = totalTime;
+        document.getElementById('summary-grade').innerText = notaFinal;
+        document.getElementById('summary-infractions').innerText = infractions;
+        document.getElementById('summary-percentage').innerText = percentual + '%';
+
+        const reviewDiv = document.getElementById('answers-review');
+        reviewDiv.innerHTML = '';
+
+        questionsData.forEach((q, i) => {
+            const selectedIdx = userAnswers[i];
+            const isCorrect = selectedIdx === q.correct;
+            const selectedText = selectedIdx !== null ? `${String.fromCharCode(97 + selectedIdx)}) ${q.options[selectedIdx]}` : 'Não respondida';
+            const correctText = `${String.fromCharCode(97 + q.correct)}) ${q.options[q.correct]}`;
+
+            const div = document.createElement('div');
+            div.className = `answer-review ${isCorrect ? 'correct-answer' : 'wrong-answer'}`;
+            div.innerHTML = `
+                <p><strong>ITEM ${i + 1} (${q.code} - ${q.difficulty})</strong></p>
+                <p><strong>Comando:</strong> ${q.command}</p>
+                <p><strong>Sua resposta:</strong> ${selectedText}</p>
+                <p><strong>Gabarito oficial:</strong> ${correctText}</p>
+                <p style="color: ${isCorrect ? 'var(--success)' : 'var(--danger)'}; font-weight: 700; margin-top: 8px;">
+                    ${isCorrect ? '✓ CORRETA' : '✗ INCORRETA'}
+                </p>
+            `;
+            reviewDiv.appendChild(div);
+        });
+    }
+
+    function generatePDFReport() {
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const name = document.getElementById('student-name').value.trim();
+        const turma = document.getElementById('student-class').value.trim();
+        const email = document.getElementById('student-email').value.trim();
+        const totalTime = document.getElementById('total-timer').innerText;
+        const { acertos, erros, notaFinal, percentual } = calculateResults();
+
+        let y = 20;
+
+        // Cabeçalho azul SENAI
+        doc.setFillColor(30, 60, 114);
+        doc.rect(0, 0, 210, 32, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(16);
+        doc.text("SENAI - RELATÓRIO DE AVALIAÇÃO OBJETIVA", 15, 14);
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "normal");
+        doc.text(`Unidade Curricular: ${examMetadata.uc}`, 15, 21);
+        doc.text(`Curso: ${examMetadata.course}`, 15, 27);
+
+        y = 42;
+        doc.setTextColor(44, 62, 80);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.text("DADOS DO ESTUDANTE", 15, y);
+        y += 6;
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10);
+        doc.text(`Estudante: ${name}`, 15, y);
+        doc.text(`Turma: ${turma}`, 130, y);
+        y += 6;
+        doc.text(`E-mail: ${email}`, 15, y);
+        doc.text(`Data: ${examMetadata.date}`, 130, y);
+        y += 6;
+        doc.text(`Docente: ${examMetadata.teacher}`, 15, y);
+        doc.text(`Tempo Total: ${totalTime}`, 130, y);
+
+        y += 10;
+        // Caixa de Desempenho
+        doc.setFillColor(248, 249, 250);
+        doc.setDrawColor(243, 156, 18);
+        doc.roundedRect(15, y, 180, 22, 3, 3, 'FD');
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.setTextColor(30, 60, 114);
+        doc.text(`Nota Final: ${notaFinal} / 10.0`, 22, y + 9);
+        doc.text(`Acertos: ${acertos}/10 (${percentual}%)`, 85, y + 9);
+        doc.setTextColor(infractions > 0 ? 231 : 39, infractions > 0 ? 76 : 174, infractions > 0 ? 60 : 96);
+        doc.text(`Infrações: ${infractions} (-${(infractions * 0.5).toFixed(1)} pts)`, 145, y + 9);
+
+        doc.setTextColor(100, 100, 100);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9);
+        doc.text(`Erros: ${erros} | Penalidade aplicada por saída de aba: 0.5 ponto por ocorrência.`, 22, y + 17);
+
+        y += 32;
+        doc.setTextColor(30, 60, 114);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.text("DETALHAMENTO POR QUESTÃO", 15, y);
+        y += 8;
+
+        questionsData.forEach((q, i) => {
+            if (y > 260) {
+                doc.addPage();
+                y = 20;
+            }
+
+            const selectedIdx = userAnswers[i];
+            const isCorrect = selectedIdx === q.correct;
+            const selectedLetter = selectedIdx !== null ? String.fromCharCode(65 + selectedIdx) : "Branco";
+            const correctLetter = String.fromCharCode(65 + q.correct);
+            const statusText = isCorrect ? "CORRETA" : "INCORRETA";
+
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(10);
+            doc.setTextColor(30, 60, 114);
+            doc.text(`Item ${i + 1} (${q.code} - ${q.difficulty})`, 15, y);
+
+            doc.setTextColor(isCorrect ? 39 : 231, isCorrect ? 174 : 76, isCorrect ? 96 : 60);
+            doc.text(statusText, 175, y);
+            y += 5;
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(9);
+            doc.setTextColor(44, 62, 80);
+            const commandLines = doc.splitTextToSize(`Comando: ${q.command}`, 180);
+            doc.text(commandLines, 15, y);
+            y += commandLines.length * 4.5;
+
+            doc.text(`Marcada: ${selectedLetter}   |   Gabarito: ${correctLetter}`, 15, y);
+            y += 7;
+
+            doc.setDrawColor(230, 230, 230);
+            doc.line(15, y - 2, 195, y - 2);
+            y += 3;
+        });
+
+        const safeName = name.replace(/[^a-zA-Z0-9]/g, '_');
+        doc.save(`Relatorio_Sustentabilidade_${safeName}.pdf`);
+    }
+</script>
+</body>
+</html>
